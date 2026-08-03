@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A&O Hausmeister & Gartenservice</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        /* LIGHT MODE (BASIEREND AUF FLYER-DESIGN) */
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --accent-green: #319b38;
+            --accent-green-dark: #257a2b;
+            --dark-header: #18191a;
+            --text-color: #1a1a1a;
+            --text-muted: #555555;
+            --header-bg: rgba(255, 255, 255, 0.96);
+            --hero-bg: #18191a;
+            --hero-logo-bg: transparent;
+            --card-border: #e2e8f0;
+            --modal-bg: #ffffff;
+            --input-bg: #f1f3f5;
+            --input-border: #cccccc;
+            --footer-bg: #18191a;
+            --why-bg: #ffffff;
+            --why-item-bg: #f1f5f1;
+        }
+
+        /* DARK MODE VARIANTE */
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --accent-green: #319b38;
+            --accent-green-dark: #257a2b;
+            --dark-header: #121212;
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+            --header-bg: rgba(18, 18, 18, 0.96);
+            --hero-bg: #121212;
+            --hero-logo-bg: transparent;
+            --card-border: #2d2d2d;
+            --modal-bg: #1e1e1e;
+            --input-bg: #2a2a2a;
+            --input-border: #444444;
+            --footer-bg: #0a0a0a;
+            --why-bg: #181818;
+            --why-item-bg: #222222;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed; top: 0; width: 100%; background: var(--header-bg);
+            backdrop-filter: blur(10px); padding: 12px 30px; display: flex;
+            justify-content: space-between; align-items: center; z-index: 1000;
+            border-bottom: 3px solid var(--accent-green);
+            transition: background 0.4s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-text { font-size: 1.1rem; font-weight: 700; color: var(--text-color); line-height: 1.2; }
+        .logo-text span { color: var(--accent-green); display: block; font-size: 0.8rem; font-weight: 400; }
+
+        .nav-container { display: flex; align-items: center; gap: 15px; }
+
+        nav a { color: var(--text-color); text-decoration: none; margin-left: 20px; font-weight: 600; transition: 0.3s; }
+        nav a:hover { color: var(--accent-green); }
+
+        /* THEME TOGGLE BUTTON */
+        .theme-toggle-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-green);
+            color: var(--text-color);
+            padding: 7px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+        .theme-toggle-btn:hover {
+            background: var(--accent-green);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            min-height: 85vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 130px 20px 90px; 
+            background: var(--hero-bg);
+            color: #ffffff;
+            transition: background 0.4s ease;
+            clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 8px;
+            background: var(--accent-green);
+        }
+
+        .hero-logo-link { 
+            display: inline-block; 
+            width: 90%; 
+            max-width: 600px; 
+            margin-bottom: 25px; 
+            padding: 10px;
+            transition: transform 0.3s ease;
+        }
+        .hero-logo-link:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-logo-img { 
+            width: 100%; 
+            height: auto; 
+            display: block; 
+            filter: drop-shadow(0 0 20px rgba(49, 155, 56, 0.4)); 
+        }
+
+        .hero h1 { font-size: 2.5rem; margin-bottom: 15px; color: #ffffff; }
+        .hero h1 span { color: var(--accent-green); }
+        .hero p { font-size: 1.1rem; color: #dddddd; max-width: 700px; margin-bottom: 30px; }
+
+        /* BUTTONS */
+        .btn-action {
+            display: inline-block; background: var(--accent-green); color: #fff;
+            padding: 14px 32px; border-radius: 30px; font-weight: 700;
+            text-decoration: none; border: none; cursor: pointer; transition: 0.3s; font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(49, 155, 56, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-action:hover { background: var(--accent-green-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(49, 155, 56, 0.6); }
+
+        /* BANNER */
+        .slogan-banner {
+            background: var(--accent-green);
+            color: #ffffff;
+            text-align: center;
+            padding: 15px 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transform: rotate(-1deg);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 8px;
+        }
+
+        /* SECTIONS & CARDS */
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 40px; font-weight: 700; }
+        .section-title span { color: var(--accent-green); }
+
+        .services-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+        }
+        
+        .card {
+            background: var(--card-bg); 
+            border-radius: 16px; 
+            padding: 30px 25px 25px;
+            border: 2px solid var(--card-border); 
+            cursor: pointer;
+            position: relative; 
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            display: flex; 
+            flex-direction: column;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        .card:hover { 
+            border-color: var(--accent-green); 
+            transform: translateY(-8px); 
+            box-shadow: 0 12px 25px rgba(49, 155, 56, 0.2); 
+        }
+        
+        .card-icon-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent-green);
+            padding-bottom: 12px;
+        }
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-green);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(49, 155, 56, 0.3);
+        }
+
+        .card h3 { color: var(--accent-green-dark); font-size: 1.4rem; font-weight: 700; text-transform: uppercase; margin: 0; }
+        body.dark-mode .card h3 { color: var(--accent-green); }
+
+        .card ul { list-style: none; margin-top: 10px; }
+        .card ul li { margin-bottom: 10px; position: relative; padding-left: 22px; font-size: 0.95rem; }
+        .card ul li::before { content: "•"; position: absolute; left: 5px; color: var(--accent-green); font-size: 1.5rem; line-height: 1; top: -2px; }
+
+        .card-click-hint {
+            display: block; font-size: 0.8rem; color: var(--text-muted);
+            margin-top: auto; padding-top: 15px; text-align: right; font-style: italic;
+        }
+
+        /* WEICHER MODAL OVERLAY FÜR DIE LEISTUNGSKARTE (CLEAN & SCHWEBEND) */
+        .card-modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 2000; opacity: 0; pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 20px;
+        }
+        .card-modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .card-modal-content {
+            background: var(--card-bg);
+            border: 3px solid var(--accent-green);
+            border-radius: 20px;
+            padding: 40px 35px 30px;
+            max-width: 550px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.85) translateY(30px);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-modal-overlay.active .card-modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .card-modal-close {
+            position: absolute; top: 15px; right: 20px;
+            background: none; border: none; color: var(--text-color);
+            font-size: 2.2rem; cursor: pointer; line-height: 1; transition: transform 0.2s;
+        }
+        .card-modal-close:hover { transform: scale(1.15); color: var(--accent-green); }
+
+        /* WHY US */
+        .why-us { background: var(--why-bg); border-radius: 20px; padding: 40px 30px; margin-top: 50px; border: 2px solid var(--card-border); }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; text-align: center; }
+        .why-item { padding: 18px 15px; font-weight: 600; background: var(--why-item-bg); border-radius: 12px; border-left: 5px solid var(--accent-green); font-size: 0.95rem; }
+
+        /* MODAL / KONTAKT POP-UP */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; padding: 20px;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .modal-card {
+            background: var(--modal-bg); border: 2px solid var(--accent-green);
+            border-radius: 20px; padding: 30px; max-width: 500px; width: 100%;
+            position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            max-height: 90vh; overflow-y: auto; color: var(--text-color);
+            transform: scale(0.9); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-overlay.active .modal-card { transform: scale(1); }
+
+        .modal-close {
+            position: absolute; top: 15px; right: 20px; background: none;
+            border: none; color: var(--text-color); font-size: 1.8rem; cursor: pointer;
+        }
+
+        .contact-info-modal { background: var(--why-item-bg); padding: 15px; border-radius: 10px; margin-bottom: 20px; font-size: 0.9rem; border-left: 4px solid var(--accent-green); }
+        .contact-info-modal p { margin-bottom: 8px; }
+
+        .contact-link { color: var(--accent-green); text-decoration: none; font-weight: 700; transition: 0.2s; }
+        .contact-link:hover { text-decoration: underline; }
+
+        input, textarea {
+            width: 100%; padding: 12px; margin-bottom: 12px; background: var(--input-bg);
+            border: 1px solid var(--input-border); border-radius: 8px; color: var(--text-color); font-family: inherit; outline: none;
+        }
+        input:focus, textarea:focus { border-color: var(--accent-green); }
+
+        /* FOOTER */
+        footer { 
+            text-align: center; 
+            padding: 35px 20px; 
+            background: var(--footer-bg); 
+            color: #ffffff; 
+            font-size: 0.95rem; 
+            border-top: 4px solid var(--accent-green); 
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .footer-info a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-info a:hover {
+            color: var(--accent-green);
+            text-decoration: underline;
+        }
+
+        .footer-divider {
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: #aaaaaa;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 10px 15px; }
+            nav { display: none; }
+            .hero { padding: 110px 15px 70px; clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%); }
+            .hero-logo-link { max-width: 380px; padding: 0; }
+            .hero h1 { font-size: 1.7rem; }
+            .hero p { font-size: 0.95rem; }
+            .slogan-banner { font-size: 1.5rem; transform: rotate(0deg); width: 95%; }
+            .section-title { font-size: 1.6rem; }
+            .modal-card { padding: 20px; }
+            .footer-divider { display: none; }
+            .footer-info { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-text">A&O <span>HAUSMEISTER & GARTENSERVICE</span></div>
+        </div>
+        <div class="nav-container">
+            <nav>
+                <a href="#leistungen">Leistungen</a>
+                <a href="#vorteile">Vorteile</a>
+                <a href="#" onclick="openModal(); return false;">Kontakt</a>
+            </nav>
+            <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()">
+                <span id="themeIcon">🌙</span> <span id="themeText">Dunkel</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <a href="https://imgbb.com/" class="hero-logo-link">
+            <img src="https://i.ibb.co/SwGcwBwf/Whats-App-Image-2026-07-20-at-22-34-11-removebg-preview.png" alt="A&O Logo" class="hero-logo-img">
+        </a>
+        <h1>Ihr zuverlässiger Partner für <span>Haus, Garten & Gebäude</span></h1>
+        <p>Wir bieten professionelle Dienstleistungen rund um Ihre Immobilie. Ob private Haushalte, Wohnanlagen oder Gewerbeobjekte – wir sorgen für Sauberkeit, Ordnung und gepflegte Außenanlagen.</p>
+        <button class="btn-action" onclick="openModal()">Jetzt Angebot anfragen</button>
+    </section>
+
+    <!-- SLOGAN BANNER -->
+    <div class="slogan-banner">
+        Rundum sauber. Rundum gepflegt.
+    </div>
+
+    <div class="container" id="leistungen">
+        <h2 class="section-title">Unsere <span>Leistungen</span></h2>
+        
+        <div class="services-grid">
+            <!-- HAUSMEISTERDIENST -->
+            <div class="card" onclick="openCardModal(this)">
+                <div class="card-icon-header">
+                    <div class="card-icon">🏠</div>
+                    <h3>Hausmeister</h3>
+                </div>
+                <ul>
+                    <li>Regelmäßige Objektkontrollen</li>
+                    <li>Kleinreparaturen</li>
+                    <li>Treppenhausservice</li>
+                    <li>Mülltonnenservice</li>
+                    <li>Winterdienst</li>
+                    <li>Betreuung von Wohn- & Gewerbeobjekten</li>
+                </ul>
+                <span class="card-click-hint">Klicken zum Vergrößern 🔍</span>
+            </div>
+
+            <!-- GARTENSERVICE -->
+            <div class="card" onclick="openCardModal(this)">
+                <div class="card-icon-header">
+                    <div class="card-icon">🍃</div>
+                    <h3>Gartenservice</h3>
+                </div>
+                <ul>
+                    <li>Rasenpflege & Mähen</li>
+                    <li>Hecken-, Strauch- & Baumschnitt</li>
+                    <li>Unkrautbekämpfung & Entsorgung</li>
+                    <li>Laubentsorgung</li>
+                    <li>Pflege von Grünanlagen</li>
+                    <li>Saisonale Gartenpflege</li>
+                </ul>
+                <span class="card-click-hint">Klicken zum Vergrößern 🔍</span>
+            </div>
+
+            <!-- GEBÄUDEREINIGUNG -->
+            <div class="card" onclick="openCardModal(this)">
+                <div class="card-icon-header">
+                    <div class="card-icon">🧼</div>
+                    <h3>Gebäudereinigung</h3>
+                </div>
+                <ul>
+                    <li>Unterhaltsreinigung</li>
+                    <li>Treppenhausreinigung</li>
+                    <li>Büroreinigung</li>
+                    <li>Fensterreinigung</li>
+                    <li>Grundreinigung</li>
+                    <li>Terrassenreinigung</li>
+                    <li>Praxis- & Gewerbereinigung</li>
+                </ul>
+                <span class="card-click-hint">Klicken zum Vergrößern 🔍</span>
+            </div>
+        </div>
+
+        <div class="why-us" id="vorteile">
+            <h2 class="section-title" style="margin-bottom: 20px;">Warum <span>A&O</span>?</h2>
+            <div class="why-grid">
+                <div class="why-item">Zuverlässig & pünktlich</div>
+                <div class="why-item">Faire & transparente Preise</div>
+                <div class="why-item">Freundlicher Service</div>
+                <div class="why-item">Flexible Termine</div>
+                <div class="why-item">Hohe Qualität & Sorgfalt</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NATIVE POPUP / SCHWEBENDES MODAL FÜR CARDS -->
+    <div class="card-modal-overlay" id="cardModalOverlay" onclick="closeCardModal()">
+        <div class="card-modal-content" onclick="event.stopPropagation()">
+            <button class="card-modal-close" onclick="closeCardModal()">&times;</button>
+            <div id="cardModalBody"></div>
+        </div>
+    </div>
+
+    <!-- MODAL POP-UP (KONTAKT) -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2 style="margin-bottom: 15px; color: var(--accent-green);">Kontakt aufnehmen</h2>
+            
+            <div class="contact-info-modal">
+                <p><strong>Telefon:</strong> <a href="tel:017660856347" class="contact-link">0176 60 85 63 47</a> (Direkt anrufen)</p>
+                <p><strong>E-Mail:</strong> <a href="mailto:oda.rundumhaus@gmail.com" class="contact-link">oda.rundumhaus@gmail.com</a></p>
+                <p><strong>Ort:</strong> 46569 Hünxe</p>
+            </div>
+
+            <form onsubmit="sendForm(event)">
+                <input type="text" id="cust_name" name="Name" placeholder="Ihr Name / Firmenname" required>
+                <input type="email" id="cust_email" name="Email" placeholder="Ihre E-Mail-Adresse" required>
+                <textarea id="cust_msg" name="Nachricht" rows="4" placeholder="Beschreiben Sie Ihr Anliegen..." required></textarea>
+                <button type="submit" id="btn-submit" class="btn-action" style="width: 100%;">Anfrage abschicken</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER MIT ALLENT DATEN -->
+    <footer>
+        <div class="footer-info">
+            <span>📍 46569 Hünxe</span>
+            <span class="footer-divider">|</span>
+            <span>📞 <a href="tel:017660856347">0176 60 85 63 47</a></span>
+            <span class="footer-divider">|</span>
+            <span>✉️ <a href="mailto:oda.rundumhaus@gmail.com">oda.rundumhaus@gmail.com</a></span>
+        </div>
+        <p class="footer-copyright">&copy; 2026 A&O Hausmeister & Gartenservice. Alle Rechte vorbehalten.</p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+
+            body.classList.toggle('dark-mode');
+
+            if (body.classList.contains('dark-mode')) {
+                themeIcon.innerText = "☀️";
+                themeText.innerText = "Hell";
+            } else {
+                themeIcon.innerText = "🌙";
+                themeText.innerText = "Dunkel";
+            }
+        }
+
+        // SMOOTH CARD POPUP ANIMATION LOGIK
+        function openCardModal(cardElement) {
+            const modalOverlay = document.getElementById('cardModalOverlay');
+            const modalBody = document.getElementById('cardModalBody');
+            
+            const clone = cardElement.cloneNode(true);
+            const hint = clone.querySelector('.card-click-hint');
+            if (hint) hint.remove();
+            
+            modalBody.innerHTML = clone.innerHTML;
+            modalOverlay.classList.add('active');
+        }
+
+        function closeCardModal() {
+            document.getElementById('cardModalOverlay').classList.remove('active');
+        }
+
+        // KONTAKT POP-UP LOGIK
+        function openModal() {
+            document.getElementById('contactModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').classList.remove('active');
+        }
+
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // FORMULAR VERSAND LOGIK
+        function sendForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-submit');
+            const name = document.getElementById('cust_name').value;
+            const email = document.getElementById('cust_email').value;
+            const msg = document.getElementById('cust_msg').value;
+
+            btn.innerText = "Wird gesendet...";
+            btn.disabled = true;
+
+            fetch("https://formsubmit.co/ajax/oda.rundumhaus@gmail.com", {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    Name: name,
+                    Email: email,
+                    Nachricht: msg,
+                    _subject: "Neue Anfrage über die Website!"
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                btn.innerText = "Erfolgreich gesendet! ✅";
+                btn.style.background = "#28a745";
+                setTimeout(() => {
+                    document.getElementById('cust_name').value = "";
+                    document.getElementById('cust_email').value = "";
+                    document.getElementById('cust_msg').value = "";
+                    btn.innerText = "Anfrage abschicken";
+                    btn.style.background = "var(--accent-green)";
+                    btn.disabled = false;
+                    closeModal();
+                }, 2500);
+            })
+            .catch(error => {
+                alert("Fehler beim Senden. Bitte versuchen Sie es erneut.");
+                btn.disabled = false;
+                btn.innerText = "Anfrage abschicken";
+            });
+        }
+    </script>
+</body>
+</html>
